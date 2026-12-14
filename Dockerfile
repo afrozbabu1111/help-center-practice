@@ -1,4 +1,3 @@
-
 # Use PHP with Apache
 FROM php:8.4-apache
 
@@ -26,7 +25,6 @@ RUN apt-get update && apt-get install -y \
         xml \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
-
 # Install Composer 2
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
