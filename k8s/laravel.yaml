@@ -49,6 +49,17 @@ spec:
                 secretKeyRef:
                   name: laravel-secrets
                   key: DB_USERNAME
+            - name: APP_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: mycm
+                  key: APP_NAME
+            - name: ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: mycm
+                  key: ENV
+              
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
