@@ -1,0 +1,12 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dev-clusterrolebinding
+subjects:
+  - kind: User
+    name: afroz
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: dev-clusterrole
+  apiGroup: rbac.authorization.k8s.io
