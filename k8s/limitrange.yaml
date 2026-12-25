@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: dev-limitrange
+  namespace: dev
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "100m"
+        memory: "25Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "10Mi"
+      max:
+        cpu: "200m"
+        memory: "50Mi"
+      min:
+        cpu: "25m"
+        memory: "5Mi"
+
+#A LimitRange is a namespace-level policy that sets minimum, maximum, and default CPU and memory limits for each individual container or pod. 
+#While a ResourceQuota caps the total resources for the entire namespace, a LimitRange controls the size of a single container—and automatically injects default requests/limits if a developer forgets to specify them.
