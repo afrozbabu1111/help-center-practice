@@ -10,3 +10,14 @@ spec:
     requests.cpu: "250m"
     limits.memory: "100Mi"
     requests.memory: "50Mi"
+    requests.ephemeral-storage: "2Gi"
+    limits.ephemeral-storage: "4Gi"
+    # Storage
+    requests.storage: "10Gi"
+    persistentvolumeclaims: "5"
+    # Object counts
+    services: "5"
+    services.loadbalancers: "1"
+    configmaps: "10"
+    secrets: "10"
+    count/deployments.apps: "5"
