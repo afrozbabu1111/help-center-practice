@@ -26,3 +26,6 @@ spec:
                 name: prometheus-grafana
                 port:
                   number: 80
+
+#Ingress is a single entry point that manages external HTTP and HTTPS access to services inside a Kubernetes cluster.
+#Instead of exposing every application on its own NodePort or LoadBalancer, Ingress uses one IP and routes traffic based on the domain name or URL path.
