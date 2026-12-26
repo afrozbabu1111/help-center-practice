@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: demo-job
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - image: nginx
+              name: cont1
+              command: ["/bin/bash", "-c", "apt update -y; sleep 20"]
+          restartPolicy: Never
+
+
+#A CronJob in Kubernetes is used to run tasks automatically on a repeating schedule, just like a Linux crontab.
+#Internally, it creates a regular Job at each scheduled time to run the pod until completion, and then stops.
